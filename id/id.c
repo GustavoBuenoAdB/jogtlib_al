@@ -54,6 +54,7 @@ void adiciona_ArvID(ArvID* arv, char* nome, void* dados)
 	}
 	// define como fim de uma entrada
 	(arv -> fim) = 1;
+	(arv -> dados) = dados;
 }
 void* procura_ArvID(ArvID* arv, char* nome)
 {
@@ -78,9 +79,37 @@ void* procura_ArvID(ArvID* arv, char* nome)
 		return (arv -> dados);
 	return PTR_NULO;
 }
+void atualiza_ArvID(ArvID* arv, char* nome, void* dados)
+{
+	if ((procura_ArvID(arv, nome)) == PTR_NULO)
+	{
+		// Erro (tentativa de atualizar valor não existente)
+		return;
+	}
+
+	int i;
+	int n;
+	for (i = 0 ; nome[i] != '\0' ; i++)
+	{
+		n = filho_ArvID(arv, nome[i]);
+		if (n == -1)
+		{
+			// Erro (string com caracter invalido em i)
+			return;
+		}
+		// se não tem mais caminho retorna falso
+		if ((arv->filhos)[i] == PTR_NULO)
+			return;
+
+		arv = (arv->filhos)[i];
+	}
+	// confere se é o fim de uma entrada
+	if ((arv -> fim) == 1)
+		(arv -> dados) = dados;
+}
 void remove_ArvID(ArvID* arv, char* nome)
 {
-	if (!(procura_ArvID(arv, nome)))
+	if ((procura_ArvID(arv, nome)) != PTR_NULO)
 		return;
 
 	int i;
@@ -96,8 +125,10 @@ void remove_ArvID(ArvID* arv, char* nome)
 		(arv -> n_filhos)--;
 		// se os filhos chegarem a 0 remove o galho da arvore
 		if ((arv -> n_filhos) <= 0)
-			destroi_ArvID(arv);
-		
+		{
+			destroi_ArvID((arv->filhos)[i]);
+			return;
+		}
 		arv = (arv->filhos)[i];
 	}
 	// retira a definição de fim de uma entrada

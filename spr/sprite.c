@@ -27,7 +27,7 @@ Sprite* cria_Sprite(char* nome)
 
 	if (ids_Spr == PTR_NULO)
 		ids_Spr = cria_ArvID();
-	adiciona_ArvID(ids_Spr, (spr -> nome), ((void*)spr));
+	adiciona_ArvID(ids_Spr, nome, ((void*)spr));
 
 	for (int i = 0 ; i < tam_str ; i++)
 		(spr -> nome)[i] = nome[i];
@@ -49,7 +49,7 @@ void carrega_Sprite(Sprite* spr, char* nome_arq)
 	int lar, alt;
 	char fnd;
 
-	fscanf(arq, "%d%d%c", &lar, &alt, &fnd);
+	fscanf(arq, "%d%c%d", &lar, &fnd, &alt);
 	
 	// Alocando memoria para a imagem da Sprite
 	(spr -> img) = (char**) malloc((sizeof(char*)) * (alt));
@@ -61,7 +61,7 @@ void carrega_Sprite(Sprite* spr, char* nome_arq)
 	}
 	for (int i = 0 ; i < alt ; i++)
 	{
-		(spr -> img)[i] = (char*) malloc(sizeof(char));
+		(spr -> img)[i] = (char*) malloc((sizeof(char)) * (lar));
 		if (!((spr -> img)[i]))
 		{
 			// erro (falha ao tentar alocar memoria para dados da sprite)
@@ -77,8 +77,12 @@ void carrega_Sprite(Sprite* spr, char* nome_arq)
 
 	// Preenchendo a memória alocada
 	for(int y = 0 ; y < alt ; y++)
-		for (int x = 0; x < lar ; x++)
-			fscanf(arq, "%c", (((spr -> img)[y]) + x));
+	{
+		fgetc(arq); //pegando o \n
+		for (int x = 0 ; x < lar ; x++)
+			(spr -> img)[y][x] = fgetc(arq);
+		
+	}
 }
 void destroi_Sprite(Sprite* spr)
 {
@@ -96,6 +100,7 @@ void destroi_Sprite(Sprite* spr)
 	free (spr);
 	spr = PTR_NULO;
 }
+
 Sprite* encontra_Sprite(char* nome)
 {
 	return ((Sprite*) procura_ArvID(ids_Spr, nome));
@@ -133,7 +138,7 @@ void txt_p_spr(char* nome_arq)
 	
 	char fundo = FND_PADRAO_SPR;
 
-	fprintf(arq_spr, "%d%d%c", lar, alt, fundo);
+	fprintf(arq_spr, "%d%c%d\n", lar, fundo, alt);
 	for (lar = 0 ; c != EOF ; lar++)
 	{
 		c = fgetc(arq);

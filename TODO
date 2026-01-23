@@ -1,34 +1,34 @@
-Sprites ===================================================
- - FEITO - Definir a Struct Sprite;
- - FEITO - Definir um formato .spr;
- - FEITO - Escrever e Editar em .spr;
-
- - Ler um .spr para uma Struct Sprite;
- - Variação para sequencia de frames (ponteiro de janela?);
-
-Objeto ===================================================
- - Definir a Struct Objeto;
-
- - FEITO - Formalizar a Busca por nome->id;
- - FEITO - Implementar a Busca por nome->id;
- 
- - definir ponteiro de funções e suas manipulações;
- - Formalizar a Struct de Data interna;
- - Implementar a Struct de Data interna;
-
-Sala =====================================================
- - Formalizar a Busca por nome->id;
- - Implementar a Busca por nome->id;
- - Funções de Desenho na tela;
- - Definir comportamento da Tela (limpa, desenha, atualiza);
- - Instanciar objetos;
- - Filas de Execucção e Ordem de Desenho dos objetos e Sprites;
- - Controle de Time Frame (tempo real);
-
 Observações ==============================================
  - Implementar tempo e relogio vai ser um inferno
  - Tela vai virar uma struct separada por escala e putaria
  - Ver como vamos fazer leitura de teclado e atualização de tempo real em tela;
  - Criar um tradutor de Pixel pra ascii e definições de troca(paletas, etc) são complexos mas seriam muito importantes;
- - Leonam, me ajude a lembrar de Comentar o que eu for fazendo de codigo, BUNDA BUNDA PAU BUNDA;
- - Implementar Ia padrão bem definida pra quem for usar dps; 
+ - LEONAM, me ajude a lembrar de Comentar o que eu for fazendo de codigo, BUNDA BUNDA PAU BUNDA;
+ - Implementar Ia padrão bem definida pra quem for usar dps;
+
+Sprites ===================================================
+ - FEITO - Definir a Struct Sprite;
+ - FEITO - Definir um formato .spr;
+ - FEITO - Escrever e Editar em .spr;
+ - FEITO - Ler um .spr para uma Struct Sprite;
+
+ - Variação para sequencia de frames (ponteiro de janela?);
+
+Objeto ===================================================
+ - FEITO - Definir a Struct Objeto;
+ - FEITO - Formalizar a Busca por nome->id;
+ - FEITO - Implementar a Busca por nome->id;
+ - FEITO - definir ponteiro de funções e suas manipulações;
+
+Camada ==================================================
+ - Implementar Fila;
+ - Fila de Desenho;
+ - Fila de execução;
+ - Instancia dos objetos;
+
+Sala =====================================================
+ - Funções de Desenho na tela;
+ - Definir comportamento da Tela (limpa, desenha, atualiza);
+ - Instanciar objetos;
+ - Filas de Execucção e Ordem de Desenho das Camadas;
+ - Controle de Time Frame (tempo real);

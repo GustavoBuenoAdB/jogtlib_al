@@ -24,18 +24,32 @@ typedef struct Sprite {
 }Sprite;
 
 /**
- * @brief Aloca dinamicamente um sprite e incializa suas variaveis
+ * @brief Cria um sprite e incializa suas variaveis
  * 
- * @return Retorna ponteiro para sprite ou PTR_NULO em caso de falha
+ * @return Ponteiro para sprite ou PTR_NULO em caso de falha
  */ 
-Sprite* cria_Sprite();
-void carrega_Sprite(Sprite* spr, char* nome_arq);
+Sprite* cria_Sprite(char* nome);
+
 /**
- * @brief Desaloca o sprite recebido
+ * @brief Transforma um arquivo .spr em um sprite
+ */ 
+void carrega_Sprite(Sprite* spr, char* nome_arq);
+
+/**
+ * @brief Destroi o sprite recebido
  */ 
 void destroi_Sprite(Sprite* spr);
 
+/**
+ * @brief Procura um sprite pelo nome definido em sua criação
+ *
+ * @return Ponteiro para o Sprite ou PTR_NULO em caso de falha
+ */ 
+Sprite* encontra_Sprite(char* nome);
 
+/**
+ * @brief Transforma um arquivo .txt em um .spr
+ */ 
 void txt_p_spr(char* nome_arq);
 
 #endif

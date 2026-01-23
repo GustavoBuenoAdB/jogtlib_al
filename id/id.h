@@ -13,9 +13,13 @@ typedef struct ArvID {
 	void* dados;
 } ArvID;
 
+/**
+ * @brief 
+ */
 ArvID* cria_ArvID();
 void adiciona_ArvID(ArvID* arv, char* nome, void* dados);
 void* procura_ArvID(ArvID* arv, char* nome);
+void atualiza_ArvID(ArvID* arv, char* nome, void* dados);
 void remove_ArvID(ArvID* arv, char* nome);
 void destroi_ArvID(ArvID* arv);
 
